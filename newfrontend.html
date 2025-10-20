@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MathQuest — Login / Signup</title>
+<style>
+  :root{
+    --accent:#4caf50;
+    --accent-2:#21a1f3;
+    --bg1:#0f1724;
+    --bg2:#11243a;
+    --card: rgba(58,61,95,0.95);
+    --muted:#bfc7d6;
+  }
+
+  /* page */
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body {
+    background: linear-gradient(-45deg, #0f1724, #11243a, #16324a, #0b1220);
+    background-size: 400% 400%;
+    animation: gradientMove 18s ease infinite;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 100vh;
+    cursor: none;
+  }
+  
+  @keyframes gradientMove {
+    0% {background-position: 0% 50%}
+    50% {background-position: 50% 100%}
+    100% {background-position: 0% 50%}
+  }
+
+  /* layout */
+  .container {
+    width: min(960px, 95%);
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 36px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* left promo */
+  .hero {
+    padding: 36px;
+    color: #f7fbff;
+  }
+  .hero h1{font-size: 2.25rem;margin: 0 0 12px;}
+  .hero p{color:var(--muted);font-size: 1rem;line-height: 1.5;margin: 0 0 20px;}
+
+  .features {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(255,255,255,0.04);
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* card */
+  .card {
+    background: var(--card);
+    padding: 26px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    position: relative;
+    overflow: visible;
+  }
+
+  /* toggle */
+  .toggle {
+    display: 28px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .toggle button {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .toggle button.active {
+    background: linear-gradient(90deg, var(--accent),var(--accent-2));
+    color: white;
+    box-shadow: 0 6px 18px rgba(14, 165, 90, 0.18);
+  }
+
+  /* fors container (two forms inside, slide effect) */
+  .forms-viewport {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    position: relative;
+  }
+  .forms {
+    display: flex;
+    gap: 24px;
+    width: 200%;
+    transition: transform .5s cubic-bezier(.2, .9, .2, 1);
+  }
+  form.auth {
+    width: 50%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* floating labes */
+  .field {
+    position: relative;
+  }
+  input[type="text"],input[type="email"],input[type="password"] {
+    width : 1000%;
+    padding: 14px 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  label.floating {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+    transition: all 18s ease;
+    background: transparent;
+    padding : 0 6px;
+  }
+  input:focus + label.floating,
+  input:not(:placeholder-shown) + label.floating {
+    top: -10000px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    transform: none;
+  }
+
+  /* inline helpers */
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  .small {
+    font-size: 0.85rem;color:var(--muted);
+  }
+  .action-btn {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: none;
+    background: darkcyan;
+    color: white;
+    font-weight: 700;
+    cursor:pointer;
+    box-shadow: 0 8px 18px rgba(16, 185,129,0.12);
+  }
+  .action-btn:hover{
+    background-color: #bfc7d6;
+    color: linear-gradient(90deg,var(--accent),var(--accent-2));
+
+  }
+  .secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* password meter */
+  .pwd-meter {
+    height: 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255,0.06);
+    overflow: hidden;
+  }
+  .pwd-meter > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background-color: linear-gradient(90deg,#ff6b6b,#ffd54f);
+    transition: width .25s;
+  }
+  .pwd-text {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* small screens */
+  @media (max-width:880px) {
+    .container{grid-template-columns: 1fr;padding:24px; gap:20px;}
+    .forms{width: 100%}
+    form.auth{width: 100%}
+  }
+
+  /* canvas back */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none; /* important because then the inputs are clickeable */
+  }
+
+  /* subtle focus */
+  input:focus {outline: none;box-shadow: 0 6px 20px rgba(33, 161, 243, 0.06);border-color: rgba(33, 161, 243, 0.3);}
+</style>
+</head>
+<body>
+   <!-- Animated background canvas (parallax math symbols) -->
+  <canvas class="bg-canvas" id="bgCanvas"></canvas>
+
+  <div class="container" role="main" aria-labelledby="main-title">
+    <div class="hero">
+      <h1 id="main-title">MathQuest — Master Math the fun way</h1>
+      <p>Adaptive, gamified math practice aligned to local syllabuses. Track progress, earn badges and build real understanding.</p>
+      <div class="features" aria-hidden="true">
+        <div class="pill">Gamified</div>
+        <div class="pill">Adaptive</div>
+        <div class="pill">Offline mode</div>
+        <div class="pill">Teacher tools</div>
+      </div>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <div class="toggle" role="tablist" aria-label="Login or Signup">
+        <button id="t-login" class="active" role="tab" aria-selected="true">Login</button>
+        <button id="t-signup" role="tab" aria-selected="false">Sign up</button>
+      </div>
+
+      <div class="forms-viewport">
+        <div class="forms" id="forms">
+          <!-- LOGIN -->
+          <form class="auth" id="loginForm" autocomplete="on" novalidate>
+            <!-- username/email -->
+            <div class="field">
+              <input type="email" id="loginEmail" name="email" placeholder=" " required aria-label="Email">
+              <label class="floating" for="loginEmail">Email</label>
+            </div>
+
+            <div class="field">
+              <input type="password" id="loginPassword" name="password" placeholder=" " required aria-label="Password">
+              <label class="floating" for="loginPassword">Password</label>
+            </div>
+
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <button type="submit" class="action-btn">Log in</button>
+              <button type="button" class="secondary" id="forgotBtn">Forgot?</button>
+            </div>
+
+            <div class="small" aria-hidden="true">Or login with</div>
+            <div class="row" style="margin-top:6px;">
+              <button class="secondary" type="button">Google</button>
+              <button class="secondary" type="button">Microsoft</button>
+              <button class="secondary" type="button">Apple</button>
+            </div>
+          </form>
+
+          <!-- SIGNUP -->
+          <form class="auth" id="signupForm" autocomplete="on" novalidate>
+            <div class="field">
+              <input type="text" id="suName" name="username" placeholder=" " required aria-label="Username">
+              <label class="floating" for="suName">Username</label>
+            </div>
+
+            <div class="field">
+              <input type="email" id="suEmail" name="email" placeholder=" " required aria-label="Email">
+              <label class="floating" for="suEmail">Email</label>
+            </div>
+
+            <div class="field">
+              <input type="password" id="suPassword" name="password" placeholder=" " required aria-label="Password">
+              <label class="floating" for="suPassword">Password</label>
+            </div>
+
+            <!-- password strength -->
+            <div class="pwd-meter" aria-hidden="true"><i id="pwdBar"></i></div>
+            <div class="pwd-text" id="pwdText">Use 8+ characters, a number and a symbol</div>
+
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <button type="submit" class="action-btn">Create account</button>
+              <button type="button" class="secondary" id="toLogin">Back</button>
+            </div>
+
+            <div class="small" style="margin-top:6px">By signing up you agree to our terms.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <script>
+    /*---- UI: toggle login/signup with animation ----*/
+    const tLogin = document.getElementById('t-login');
+    const tSignup = document.getElementById('t-signup');
+    const forms = document.getElementById('forms');
+
+    function showLogin() {
+        tLogin.classList.add('active');
+        tSignup.classList.remove('active');
+        tLogin.setAttribute('aria-selected', 'true');
+        tSignup.setAttribute('aria-selected', 'false');
+        forms.style.transform = 'translateX(0%)';
+    }
+    function showSignup() {
+        tSignup.classList.add('active');
+        tLogin.classList.remove('active');
+        tSignup.setAttribute('aria-selected', 'true');
+        tLogin.setAttribute('aria-selected', 'false');
+        forms.style.transform = 'translateX(-50%)';
+    }
+    tLogin.addEventListener('click', showLogin);
+    tSignup.addEventListener('click', showSignup);
+    document.getElementById('toLogin').addEventListener('click', showLogin);
+
+    /* Accessibility : keyboard support for toggle */
+    tLogin.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' ') showLogin(); });
+    tSignup.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' ') showSignup(); });
+
+    /* ---- Password strength (signup) ----*/
+    const suPassword = document.getElementById('suPassword');
+    const pwdBar = document.getElementById('pwdbar');
+    const pwdtext = document.getElementById('pwdText');
+
+    function strengthScore(pwd) {
+        let score = 0;
+        if (pwd.length >= 8) score += 1;
+        if (/[A-Z]/.test(pwd)) score += 1;
+        if (/[0-9]/.test(pwd)) score += 1;
+        if (/[^A-Za-z0-9]/.test(pwd)) score += 1;
+        return score; // 0..5
+    }
+
+    function updatePwdMeter() {
+      const s = strengthScore(suPassword.value);
+      const percent = (s / 5) * 100;
+      pwdBar.style.width = pct + '%' ;
+      if(s <= 1) { pwdBar.style.background = 'linear-gradient(90deg,#ff6b6b,#ff6b6b)'; pwdText.textcontent = 'Veryweak'; }
+      else if(s === 2) { pwdBar.style.background = 'linear-gradient(90deg,#ff6b6b,#ffd54f)'; pwdText.textcontent = 'Weak'; }
+      else if(s === 3) { pwdBar.style.background = 'linear-gradient(90deg,#ffd54f,#a2d149)'; pwdText.textcontent = 'Medium'; }
+      else if(s === 4) { pwdBar.style.background = 'linear-gradient(90deg,#7bd389,#46c0a6)'; pwdText.textcontent = 'Strong'; }
+      else if(s === 5) { pwdBar.style.background = 'linear-gradient(90deg,#46c0a6,#1fb2ff)'; pwdText.textcontent = 'Very strong'; }
+      else { pwdBar.style.background = 'transparent'; pwdText.textcontent = 'Use 8+ characters, a number and a symbol'; }
+    }
+    suPassword.addEventListener('input', updatePwdMeter);
+
+    /*---- SIMPLE FORM SUBMIT HANDLERS (demo stub) ----*/
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+
+    loginForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      // replace with real AJAX / fetch to backend 
+      alert('Demo login : ' + document.getElementById('loginEmail').value);
+    });
+
+    signupForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      // basic validation examples
+      alert('Demo signup : ' + document.getElementById('suEmail').value);
+      showLogin();
+    });
+
+    /*---- CANVAS BACKGROUND : parallax math symbols ----*/
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas () {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas ();
+    window.addEventListener('resize', resizeCanvas);
+
+    const symbols = ['+', '−', '×', '÷', '=', '<', '>', '√', 'π', '∑', '∫', '∞', 'θ', 'α', 'β', 'γ', 'Δ', 'λ', 'μ', 'σ'];
+    const layers = [];
+
+    // CREATE 3 LAYERS WITH DIFFERENT SPEEDS & SIZES
+    for(let L=0; L<3; L++){
+  const arr = [];
+  const count = 20 + L*10;
+  for(let i=0;i<count;i++){
+    arr.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      symbol: symbols[Math.floor(Math.random()*symbols.length)],
+      size: (18 + Math.random()*40) * (1 - L*0.18),
+      speed: 0.2 + Math.random()*0.8 + L*0.4,
+      alpha: 0.12 + Math.random()*0.4
+    });
+  }
+  layers.push(arr);
+}
+
+// mouse parallax
+let mouseX = canvas.width/2, mouseY = canvas.height/2;
+document.addEventListener('mousemove', (e)=>{
+  mouseX = e.clientX; mouseY = e.clientY;
+});
+
+// animate
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const cx = (mouseX / canvas.width - 0.5) * 60; // parallax range x
+  const cy = (mouseY / canvas.height - 0.5) * 40; // parallax range y
+
+  layers.forEach((layer, idx)=>{
+    layer.forEach(p=>{
+      // move upward slowly
+      p.y -= p.speed * 0.25;
+      if(p.y < -60) { p.y = canvas.height + 40; p.x = Math.random()*canvas.width; }
+      // position with parallax offset
+      const ox = cx * (idx+1) * 0.7;
+      const oy = cy * (idx+1) * 0.5;
+      ctx.globalAlpha = p.alpha * 0.9;
+      ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+      ctx.font = `${p.size}px "Arial"`;
+      ctx.fillText(p.symbol, p.x + ox, p.y + oy);
+    });
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ---------- Custom cursor (optional) ---------- */
+/* If you want the custom cursor dot & ring, enable below. By default native cursor hidden (cursor:none). */
+(function setupCustomCursor(){
+  const dot = document.createElement('div');
+  const ring = document.createElement('div');
+  dot.style.cssText = "position:fixed;width:8px;height:8px;border-radius:50%;background:#fff;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);";
+  ring.style.cssText = "position:fixed;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,0.12);z-index:9998;pointer-events:none;transform:translate(-50%,-50%);";
+  document.body.appendChild(dot); document.body.appendChild(ring);
+
+  let rx=window.innerWidth/2, ry=window.innerHeight/2, mx=rx, my=ry;
+  document.addEventListener('mousemove', e=>{
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  });
+  function loopCursor(){
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(loopCursor);
+  }
+  loopCursor();
+  // enlarge on hover for clickable elements
+  const hoverEls = document.querySelectorAll('button, a, input');
+  hoverEls.forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{ ring.style.transform = 'translate(-50%,-50%) scale(1.4)'; ring.style.borderColor = 'rgba(123,211,137,0.95)'; });
+    el.addEventListener('mouseleave', ()=>{ ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(255,255,255,0.12)'; });
+  });
+})();
+
+  </script>
+</body>
+</html>  
